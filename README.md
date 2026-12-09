@@ -1,4 +1,4 @@
-# My Body Is a Tempo
+# My Body Is a Tempo (My resume as a game)
 
 A rhythm dungeon runner that doubles as my interactive resume. Press a button on every beat while running through
 three lanes, fight monsters on the beat, and every monster you beat unlocks a memory of my career (a job, a project,
