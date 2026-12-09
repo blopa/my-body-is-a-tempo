@@ -20,7 +20,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy
   if (!hasLocale(lang)) notFound();
   const t = loadResumeGameStrings(lang);
   return (
-    <main className="mx-auto flex max-w-2xl flex-col gap-4 p-6 leading-relaxed">
+    <main className="mx-auto flex max-w-2xl flex-col gap-4 p-6 pt-[calc(1.5rem+env(safe-area-inset-top,0px))] pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] leading-relaxed">
       <h1 className="text-2xl font-bold">{t.privacy_title}</h1>
       <p>{t.privacy_intro}</p>
       <p>{t.privacy_device}</p>

@@ -20,7 +20,7 @@ type Props = {
 export default function WarmUp({ warmup, t, tutorial, onSkip }: Props) {
   const progress = fmt(t.warmup_progress, { streak: warmup.streak, needed: warmup.needed });
   return (
-    <div className="absolute inset-x-2 top-[12%] z-10 flex flex-col items-center gap-2">
+    <div className="absolute inset-x-2 top-[calc(12%+var(--safe-top))] z-10 flex flex-col items-center gap-2">
       <div className="rg-dialog pointer-events-none flex max-w-[calc(var(--px)*150)] flex-col items-center gap-1 text-center" role="status">
         <p className="rg-accent">{t.warmup_title}</p>
         <p className="rg-small">

@@ -39,4 +39,8 @@ describe("[lang] root layout", () => {
     expect(String(metadata.metadataBase)).toBe("https://blopa.github.io/my-body-is-a-tempo/");
     expect(viewport.themeColor).toBe("#131b1b");
   });
+
+  it("draws over the whole screen of a phone, behind its camera hole or notch too", () => {
+    expect(viewport.viewportFit).toBe("cover");
+  });
 });

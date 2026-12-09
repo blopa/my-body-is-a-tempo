@@ -178,8 +178,8 @@ Without the variable (local builds, e2e, an app) everything is served from `/`.
 ## Android app
 
 The same static export, wrapped with [Capacitor](https://capacitorjs.com) in `android/`
-(`com.werules.bodyisatempo`). It works offline, hides the system bars, handles the back button, and opens links in the
-phone's browser.
+(`com.werules.bodyisatempo`). It works offline, takes the whole screen (system bars hidden, drawing behind a camera
+hole), handles the back button, and opens links in the phone's browser.
 
 ```bash
 npm run android:sync             # build the site into the Android project

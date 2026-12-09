@@ -139,21 +139,48 @@ describe("ResumeGameApp", () => {
       expect((screen.getByRole("button", { name: t.loading }) as HTMLButtonElement).disabled).toBe(true);
     });
 
-    it("plays no preview and leaves the track alone while it is up; Escape closes it to the title without saving", async () => {
+    it("lets the first song be picked, with the arrows or a tap, and plays a preview of it", async () => {
       window.localStorage.clear();
       ui();
       const button = await yes();
       // Its focus comes in the same effects as the app's key handler: once it is there, keys are listened to.
       await waitFor(() => expect(document.activeElement).toBe(button));
-      const picked = () => JSON.parse(window.localStorage.getItem(SAVE_KEY) ?? "{}").settings?.track;
+      expect(calls).toContain("preview:true");
+      const picked = () => JSON.parse(window.localStorage.getItem(SAVE_KEY) as string).settings.track;
+      const ids = content.tracks.map((track) => track.id);
+      const start = ids.indexOf(DEFAULT_SETTINGS.track);
       press("ArrowRight");
-      expect(picked()).toBeUndefined();
-      expect(calls).not.toContain("preview:true");
+      expect(picked()).toBe(ids[(start + 1) % ids.length]);
+      fireEvent.click(screen.getByRole("button", { name: t.menu_track_prev }));
+      expect(picked()).toBe(DEFAULT_SETTINGS.track);
+      press("ArrowRight");
+      fireEvent.click(button);
+      await waitFor(() => expect(document.body.textContent).toContain(t.tutorial_beat));
+      // The tutorial plays the song picked on the way in.
+      expect(picked()).toBe(ids[(start + 1) % ids.length]);
+    });
+
+    it("closes to the title with Escape, without saving", async () => {
+      window.localStorage.clear();
+      ui();
+      const button = await yes();
+      await waitFor(() => expect(document.activeElement).toBe(button));
       press("Escape");
       expect(screen.queryByText(t.intro_boring)).toBeNull();
       expect(screen.getByRole("button", { name: "Play" })).toBeTruthy();
-      expect(calls).toContain("preview:true");
       expect(window.localStorage.getItem(SAVE_KEY)).toBeNull();
+    });
+
+    it("is not shown in the Android app: a new player starts on the title, picks a song, and Play teaches the game", async () => {
+      app.native = true;
+      window.localStorage.clear();
+      ui();
+      const play = await playButton();
+      expect(screen.queryByText(t.intro_boring)).toBeNull();
+      expect(screen.queryByRole("link", { name: t.intro_no })).toBeNull();
+      expect(screen.getByRole("group", { name: t.menu_track })).toBeTruthy();
+      fireEvent.click(play);
+      await waitFor(() => expect(document.body.textContent).toContain(t.tutorial_beat));
     });
 
     it("is skipped by anyone who already did the tutorial", async () => {

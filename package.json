@@ -1,6 +1,6 @@
 {
   "name": "my-body-is-a-tempo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "A rhythm dungeon runner that doubles as my interactive resume.",
   "homepage": "https://github.com/blopa/my-body-is-a-tempo#readme",

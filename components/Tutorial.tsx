@@ -15,7 +15,7 @@ const TEXT: Record<TutorialStage, keyof ResumeGameStrings> = {
 /** The coach line of the tutorial, in the pack's speech box near the top of the screen, with a way out while there is one. */
 export default function Tutorial({ stage, t, onSkip }: { stage: TutorialStage; t: ResumeGameStrings; onSkip?: () => void }) {
   return (
-    <div className="absolute inset-x-2 top-[12%] z-10 flex flex-col items-center gap-2">
+    <div className="absolute inset-x-2 top-[calc(12%+var(--safe-top))] z-10 flex flex-col items-center gap-2">
       <p className="rg-dialog pointer-events-none max-w-[calc(var(--px)*150)] text-center" role="status">
         <KeyText text={t[TEXT[stage]]} />
       </p>

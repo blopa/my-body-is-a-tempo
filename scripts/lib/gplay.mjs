@@ -15,15 +15,23 @@ export const profile = (env = process.env) => env.BODYISATEMPO_GPLAY_PROFILE || 
 
 export class GplayError extends Error {}
 
+// gplay signs in again on every run, and an upload is dozens of runs. A sign-in that never reached Google sent
+// nothing, so running the command again is safe, also for one that changes something.
+const SIGN_IN_DROPPED = /cannot fetch token: Post .*(TLS handshake timeout|i\/o timeout|connection reset|EOF)/;
+const ATTEMPTS = 3;
+
 /** Runs gplay and returns what it printed. `show` lets its output through to the terminal instead. */
 export function gplay(args, { show = false } = {}) {
   const env = { ...process.env, GPLAY_PROFILE: profile(), GPLAY_NO_UPDATE: "1", GPLAY_NO_STAR_PROMPT: "1" };
-  try {
-    return execFileSync("gplay", args, { env, encoding: "utf8", maxBuffer: 32 * 1024 * 1024, stdio: ["ignore", show ? "inherit" : "pipe", "pipe"] }) ?? "";
-  } catch (error) {
-    if (error.code === "ENOENT") throw new GplayError("gplay is not installed (docs/GOOGLE_PLAY.md, Setup).");
-    const said = `${error.stderr ?? ""}${error.stdout ?? ""}`.trim();
-    throw new GplayError(`gplay ${args.slice(0, 2).join(" ")} failed (profile "${profile()}"):\n${said}`);
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return execFileSync("gplay", args, { env, encoding: "utf8", maxBuffer: 32 * 1024 * 1024, stdio: ["ignore", show ? "inherit" : "pipe", "pipe"] }) ?? "";
+    } catch (error) {
+      if (error.code === "ENOENT") throw new GplayError("gplay is not installed (docs/GOOGLE_PLAY.md, Setup).");
+      const said = `${error.stderr ?? ""}${error.stdout ?? ""}`.trim();
+      if (attempt < ATTEMPTS && SIGN_IN_DROPPED.test(said)) continue;
+      throw new GplayError(`gplay ${args.slice(0, 2).join(" ")} failed (profile "${profile()}"):\n${said}`);
+    }
   }
 }
 

@@ -18,7 +18,7 @@ export default function Panel({ title, children, wide = false, label }: { title:
     return () => previous?.focus?.();
   }, []);
   return (
-    <div className="rg-dim absolute inset-0 z-30 flex items-center justify-center p-3">
+    <div className="rg-dim absolute inset-0 z-30 flex items-center justify-center p-3 pt-[calc(0.75rem+var(--safe-top))] pb-[calc(0.75rem+var(--safe-bottom))]">
       <div
         ref={ref}
         role="dialog"
