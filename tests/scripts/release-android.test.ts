@@ -1,8 +1,12 @@
 // @vitest-environment node
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { versionCode } from "../../scripts/lib/version.mjs";
 import { fakePlay } from "./fake-play";
+
+/** The versionCode of the version being released, whatever it is today. */
+const current = String(versionCode(JSON.parse(readFileSync(path.join(process.cwd(), "package.json"), "utf8")).version));
 
 let play: ReturnType<typeof fakePlay>;
 let aab: string;
@@ -83,7 +87,7 @@ describe("scripts/release-android.mjs upload", () => {
   });
 
   it.each([
-    ["on a track", { "tracks list": { tracks: [{ track: "internal", releases: [{ versionCodes: ["10000"] }] }] } }],
+    ["on a track", { "tracks list": { tracks: [{ track: "internal", releases: [{ versionCodes: [current] }] }] } }],
     ["uploaded but not released", { "bundles list": { bundles: [{ versionCode: 999999 }] } }],
   ])("refuses a versionCode Play already has %s, and closes its edit", async (_, answers) => {
     const result = await run(["upload", "--file", aab], { answers });
