@@ -195,11 +195,12 @@ describe("ResumeGameApp", () => {
 
   it("previews the track on the title screen, and stops when something else takes the screen", async () => {
     ui();
-    fireEvent.click(await playButton());
+    const play = await playButton();
+    await waitFor(() => expect(calls.filter((c) => c.startsWith("preview:")).at(-1)).toBe("preview:true"));
+    fireEvent.click(play);
     await screen.findByRole("button", { name: "Skip tutorial" });
-    const log = calls.filter((c) => c.startsWith("preview:"));
-    expect(log[0]).toBe("preview:true");
-    expect(log[log.length - 1]).toBe("preview:false");
+    // The tutorial can appear before React runs the effect that stops the title preview.
+    await waitFor(() => expect(calls.filter((c) => c.startsWith("preview:")).at(-1)).toBe("preview:false"));
   });
 
   it("goes full screen when Play is tapped on a touch screen, and leaves it when the game is left", async () => {
