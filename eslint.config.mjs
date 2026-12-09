@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The Android project holds a built copy of the site.
+    "android/**",
   ]),
 ]);
 

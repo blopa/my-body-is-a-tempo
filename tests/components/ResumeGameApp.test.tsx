@@ -51,6 +51,17 @@ const transport: Transport = {
 };
 vi.mock("@/lib/audio/transport", () => ({ createTransport: () => transport }));
 
+// The Android app: off unless a test says otherwise. `back` is the listener the game put on the system back button.
+const app = vi.hoisted(() => ({ native: false, back: null as (() => void) | null, left: 0 }));
+vi.mock("@/lib/native", () => ({
+  isNativeApp: () => app.native,
+  onBackButton: (handler: () => void) => {
+    app.back = handler;
+    return () => {};
+  },
+  leaveApp: () => void app.left++,
+}));
+
 const created: { destroyed: boolean; parts: unknown }[] = [];
 vi.mock("@/lib/phaser/createGame", () => ({
   createGame: (_parent: HTMLElement, parts: { bus: { emit: (e: "scene", p: Record<string, never>) => void } }) => {
@@ -81,6 +92,9 @@ beforeEach(() => {
   time = 0;
   started = false;
   paused = false;
+  app.native = false;
+  app.back = null;
+  app.left = 0;
   window.localStorage.clear();
   // A returning player: the newcomers' intro has its own tests below.
   window.localStorage.setItem(SAVE_KEY, JSON.stringify({ version: 1, introSeen: true }));
@@ -222,6 +236,91 @@ describe("ResumeGameApp", () => {
     Reflect.deleteProperty(document, "fullscreenEnabled");
     Reflect.deleteProperty(document, "fullscreenElement");
     vi.unstubAllGlobals();
+  });
+
+  describe("in the Android app", () => {
+    const back = () => act(() => app.back?.());
+    const returning = () => window.localStorage.setItem(SAVE_KEY, JSON.stringify({ version: 1, introSeen: true, tutorialDone: true }));
+
+    it("offers no way back to the blog and no full screen button, which the app does not need", async () => {
+      app.native = true;
+      Object.defineProperty(document, "fullscreenEnabled", { configurable: true, value: true });
+      ui();
+      await playButton();
+      expect(screen.queryByRole("link", { name: t.back })).toBeNull();
+      expect(screen.queryByRole("button", { name: t.menu_fullscreen })).toBeNull();
+      Reflect.deleteProperty(document, "fullscreenEnabled");
+    });
+
+    it("keeps the link back to the blog on the website", async () => {
+      ui();
+      await playButton();
+      expect(screen.getByRole("link", { name: t.back })).toBeTruthy();
+    });
+
+    it("never asks the browser for full screen: the app already has it", async () => {
+      app.native = true;
+      returning();
+      const request = vi.fn(async () => {});
+      Object.defineProperty(document, "fullscreenEnabled", { configurable: true, value: true });
+      document.documentElement.requestFullscreen = request;
+      const matchMedia = vi.fn((query: string) => ({ matches: query.includes("coarse"), media: query, addEventListener() {}, removeEventListener() {} }));
+      vi.stubGlobal("matchMedia", matchMedia);
+      ui();
+      fireEvent.click(await playButton());
+      await screen.findByRole("button", { name: "Left" });
+      expect(request).not.toHaveBeenCalled();
+      Reflect.deleteProperty(document, "fullscreenEnabled");
+      vi.unstubAllGlobals();
+    });
+
+    it("back pauses a run, and pressed again continues it", async () => {
+      returning();
+      ui();
+      fireEvent.click(await playButton());
+      await screen.findByRole("button", { name: "Left" });
+      back();
+      expect(await screen.findByRole("dialog", { name: t.pause_title })).toBeTruthy();
+      back();
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+      expect(calls).toContain("resume");
+      expect(app.left).toBe(0);
+    });
+
+    it("back closes an open panel, and from the bare title leaves the app", async () => {
+      returning();
+      ui();
+      await playButton();
+      fireEvent.click(screen.getByRole("button", { name: t.menu_how }));
+      back();
+      expect(screen.queryByRole("dialog", { name: t.menu_how })).toBeNull();
+      expect(app.left).toBe(0);
+      back();
+      expect(app.left).toBe(1);
+    });
+
+    it("back closes the newcomers' intro before it leaves", async () => {
+      window.localStorage.clear();
+      ui();
+      const yes = await screen.findByRole("button", { name: t.intro_yes });
+      await waitFor(() => expect(document.activeElement).toBe(yes));
+      back();
+      expect(screen.queryByText(t.intro_boring)).toBeNull();
+      expect(app.left).toBe(0);
+    });
+
+    it("back goes from the game over to the title", async () => {
+      returning();
+      ui();
+      fireEvent.click(await playButton());
+      await screen.findByRole("button", { name: "Left" });
+      const { session } = created[0].parts as { session: { phase: string; toTitle: () => void } };
+      const toTitle = vi.spyOn(session, "toTitle");
+      vi.spyOn(session, "phase", "get").mockReturnValue("over");
+      back();
+      expect(toTitle).toHaveBeenCalled();
+      expect(app.left).toBe(0);
+    });
   });
 
   it("goes straight to the run once the tutorial has been done", async () => {

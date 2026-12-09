@@ -18,6 +18,7 @@ export default function CreditsScreen({ t, credits, onClose }: { t: ResumeGameSt
           </li>
         ))}
       </ul>
+      <p className="rg-small rg-dim-text">{t.credits_privacy}</p>
       <button type="button" className="rg-btn self-end" onClick={onClose} autoFocus>
         {t.credits_close}
       </button>

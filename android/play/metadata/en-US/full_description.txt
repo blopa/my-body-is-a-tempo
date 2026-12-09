@@ -1,0 +1,24 @@
+Reading a résumé is boring. So this one is a game.
+
+My Body Is a Tempo is a rhythm dungeon runner. Press a button on every beat to run through three lanes, grab coins, dodge spikes and poison, and fight monsters in time with the music. Every monster you beat unlocks a memory of my career: a job, a project, a hackathon.
+
+HOW TO PLAY
+• Three buttons: left, stay and right. Press one on every beat.
+• Stay on the beat to build your combo. Miss one and it breaks.
+• In a fight, every press on the beat is a hit. Step out of the red lanes before they slam.
+• Bosses wait further down, and the dungeon changes after each one.
+
+WHAT YOU FIND
+• The Career Log collects every memory you unlock.
+• Coins from your runs buy memories you have not found yet in the Memory shop.
+• Rather just read it? The résumé is one tap away.
+
+MADE TO BE PLAYABLE
+• A warm-up and a short tutorial to find the beat.
+• A beat bar on screen, so you can play without sound.
+• Relaxed timing and tap-along calibration in Settings.
+• A reduced motion option.
+
+No ads, no accounts, no tracking, and it works offline. In English and Portuguese.
+
+The game is open source (MIT). Art, sound and music are CC0 works by Pixel-boy and AAA, Shade, and Tricks & Traps.

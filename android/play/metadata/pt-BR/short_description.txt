@@ -1,0 +1,1 @@
+Um jogo de ritmo numa masmorra que é meu currículo. Corra e lute na batida.

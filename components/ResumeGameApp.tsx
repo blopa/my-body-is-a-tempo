@@ -13,6 +13,7 @@ import type { CareerKind } from "@/lib/career";
 import type { Hud as HudState, Phase, ResumeGameEvents, RunSummary } from "@/lib/events";
 import { FALL } from "@/lib/feel";
 import { enterFullscreen, exitFullscreen, fullscreenSupported, isFullscreen, isTouchDevice } from "@/lib/fullscreen";
+import { isNativeApp, leaveApp, onBackButton } from "@/lib/native";
 import { iconZoom, pixelZoom, textZoom } from "@/lib/pixel";
 import { type Action, START_HP } from "@/lib/run";
 import { type Session, createSession } from "@/lib/session";
@@ -114,6 +115,8 @@ export default function ResumeGameApp({ lang, t, content, assetBase = ASSET_BASE
   const [zoom, setZoom] = useState(2);
   // Full screen: offered where the browser has it, followed through its own events (Escape and the system gesture exit it too).
   const canFullscreen = useSyncExternalStore(noSubscribe, fullscreenSupported, () => false);
+  // The Android app is already full screen, and has no blog page behind it to go back to.
+  const native = useSyncExternalStore(noSubscribe, isNativeApp, () => false);
   const fullscreen = useSyncExternalStore(onFullscreenChange, isFullscreen, () => false);
   // The keyboard handler reads this, not the state: a key pressed right after a screen opens must see it open.
   const overlayRef = useRef<Overlay>(null);
@@ -238,7 +241,7 @@ export default function ResumeGameApp({ lang, t, content, assetBase = ASSET_BASE
       save.update((d) => ({ ...d, introSeen: true }));
       closeIntro();
     }
-    if (isTouchDevice()) void enterFullscreen();
+    if (isTouchDevice() && !isNativeApp()) void enterFullscreen();
     void startRun(tutorialDone ? "run" : "tutorial", true);
   };
 
@@ -305,6 +308,30 @@ export default function ResumeGameApp({ lang, t, content, assetBase = ASSET_BASE
     skipRef.current = phase !== "playing" ? null : tutorial ? (skippable ? finishTutorial : null) : hud.warmup ? () => session?.skipWarmup() : null;
   });
 
+  /** One step out, for Escape and for Android's back button. False when there was nothing to close, pause or resume. */
+  const stepBack = useCallback(
+    (current: Session) => {
+      if (overlayRef.current) setOverlay(null);
+      else if (introRef.current) closeIntro();
+      else if (current.phase === "playing") void current.pause();
+      else if (current.phase === "paused") void current.resume();
+      else return false;
+      return true;
+    },
+    [setOverlay, closeIntro],
+  );
+
+  // Android's back button does what Escape does, then goes from the game over to the title, and from the title out.
+  useEffect(
+    () =>
+      onBackButton(() => {
+        if (session && stepBack(session)) return;
+        if (session?.phase === "over") session.toTitle();
+        else leaveApp();
+      }),
+    [session, stepBack],
+  );
+
   // The keyboard: left, stay and right are the whole game; Escape pauses and closes things, Enter skips the warm-up.
   // The menus move with the arrows themselves (useMenuKeys). The handler asks the session
   // for the phase, which is always current, instead of waiting for React to hand it the new one.
@@ -313,10 +340,7 @@ export default function ResumeGameApp({ lang, t, content, assetBase = ASSET_BASE
     const onKey = (event: KeyboardEvent) => {
       if (event.repeat) return;
       if (event.code === "Escape") {
-        if (overlayRef.current) setOverlay(null);
-        else if (introRef.current) closeIntro();
-        else if (session.phase === "playing") void session.pause();
-        else if (session.phase === "paused") void session.resume();
+        stepBack(session);
         return;
       }
       // On the title screen the side arrows switch the track.
@@ -344,7 +368,7 @@ export default function ResumeGameApp({ lang, t, content, assetBase = ASSET_BASE
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [session, setOverlay, closeIntro]);
+  }, [session, stepBack]);
 
   return (
     <div
@@ -384,11 +408,11 @@ export default function ResumeGameApp({ lang, t, content, assetBase = ASSET_BASE
             wallet={wallet}
             loading={loading}
             audio={audioReady !== false}
-            backUrl={backUrl}
+            backUrl={native ? undefined : backUrl}
             resumeUrl={resumeUrl}
             onPlay={play}
             onTrack={changeTrack}
-            fullscreen={canFullscreen ? { active: fullscreen, onToggle: () => void (isFullscreen() ? exitFullscreen() : enterFullscreen()) } : undefined}
+            fullscreen={canFullscreen && !native ? { active: fullscreen, onToggle: () => void (isFullscreen() ? exitFullscreen() : enterFullscreen()) } : undefined}
             onLog={() => setOverlay("log")}
             onShop={() => setOverlay("shop")}
             onSettings={() => setOverlay("settings")}

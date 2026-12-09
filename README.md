@@ -25,7 +25,7 @@ kept 8 beats in a row, or skip it. Then a countdown of five numbers, and the run
 
 ## Develop
 
-Node 22 (`.nvmrc`).
+Node 24 (`.nvmrc`).
 
 ```bash
 npm install
@@ -175,17 +175,21 @@ Without the variable (local builds, e2e, an app) everything is served from `/`.
   deploy) and every Monday, it tests, builds and publishes `out/` with the official Pages actions. No secrets. Once, in
   the repo's Settings > Pages, set the source to **GitHub Actions**.
 
-## Phone apps (later)
+## Android app
 
-The plan is to wrap `out/` with [Capacitor](https://capacitorjs.com) for Android and iOS. The site is already built for
-it: a pure static export, no server features, no base path in a local build, saves in `localStorage`, no network at
-runtime (the portfolio is fetched at build time, so the app works offline). What will need care when it happens:
+The same static export, wrapped with [Capacitor](https://capacitorjs.com) in `android/`
+(`com.werules.bodyisatempo`). It works offline, hides the system bars, handles the back button, and opens links in the
+phone's browser.
 
-- The "Back to the blog" and portfolio links are plain same-tab links to `https://pablo.gg`. In a web view they would
-  replace the game, so the app has to open them in the system browser (or hide them).
-- Audio latency differs by device. Settings has a tap-along calibration; an app can read the real output latency.
-- Safe areas (notches) and the system back button.
-- Store assets and the CC0 credits screen the stores ask for (`content/credits.json` already has it).
+```bash
+npm run android:sync             # build the site into the Android project
+npm run android -- apk           # a signed .apk (needs the signing key)
+npm run android -- upload        # build, check and upload to Play's internal testing
+npm run play -- plan             # compare the store listing in android/play/ with Play
+```
+
+Signing, releasing and the store listing are in [`docs/GOOGLE_PLAY.md`](docs/GOOGLE_PLAY.md). There is no iOS app yet;
+the web build is ready for one.
 
 ## Saves
 

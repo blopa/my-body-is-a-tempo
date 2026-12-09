@@ -404,6 +404,12 @@ describe("TitleScreen", () => {
     }
   });
 
+  it("has no way back when there is no page to go back to (the app)", () => {
+    render(<TitleScreen {...base} {...handlers()} backUrl={undefined} />);
+    expect(screen.queryByRole("link", { name: /Back to the blog/ })).toBeNull();
+    expect(screen.getByRole("button", { name: t.menu_how })).toBeTruthy();
+  });
+
   it("shows the counts as short numbers next to the labels, and says them in full to a screen reader", () => {
     render(<TitleScreen {...base} {...handlers()} />);
     expect(screen.getByRole("button", { name: "Career Log · 4 of 48 memories" }).textContent).toBe("Career Log 4/48");
@@ -530,6 +536,12 @@ describe("HelpScreen", () => {
 });
 
 describe("PauseScreen and Tutorial and CreditsScreen", () => {
+  // Google Play wants the privacy policy, or its substance, inside the app.
+  it("the credits say what happens to the player's data", () => {
+    render(<CreditsScreen t={t} credits={[]} onClose={() => {}} />);
+    expect(screen.getByText(t.credits_privacy)).toBeTruthy();
+  });
+
   it("pause offers resume first, and says when the tab caused it", () => {
     const fns = { onResume: vi.fn(), onRestart: vi.fn(), onLog: vi.fn(), onSettings: vi.fn(), onMenu: vi.fn() };
     render(<PauseScreen t={t} hidden {...fns} />);

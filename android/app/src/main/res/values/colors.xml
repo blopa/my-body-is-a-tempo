@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The game's ink (app/globals.css), behind the web view and in a notch. -->
+    <color name="ink">#131b1b</color>
+    <!-- The ground of the GNAF splash the page opens with, so the system splash runs straight into it. -->
+    <color name="splash">#212121</color>
+</resources>

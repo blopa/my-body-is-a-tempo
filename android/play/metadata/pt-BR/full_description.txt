@@ -1,0 +1,24 @@
+Ler um currículo é chato. Então esse aqui é um jogo.
+
+Meu Corpo É um Tempo é um jogo de ritmo numa masmorra. Aperte um botão em toda batida pra correr por três faixas, pegar moedas, desviar de espinhos e veneno e lutar com monstros no ritmo da música. Cada monstro derrotado desbloqueia uma memória da minha carreira: um emprego, um projeto, um hackathon.
+
+COMO JOGAR
+• Três botões: esquerda, ficar e direita. Aperte um em toda batida.
+• Fique no ritmo pra aumentar o combo. Perdeu uma batida, ele quebra.
+• Na luta, cada toque na batida é um golpe. Saia das faixas vermelhas antes delas caírem.
+• Chefes esperam mais pra frente, e a masmorra muda depois de cada um.
+
+O QUE VOCÊ ENCONTRA
+• O Diário de carreira guarda cada memória desbloqueada.
+• As moedas das partidas compram na Loja de memórias as que você ainda não achou.
+• Prefere só ler? O currículo está a um toque.
+
+FEITO PRA DAR PRA JOGAR
+• Um aquecimento e um tutorial curto pra achar a batida.
+• Uma barra de ritmo na tela, pra jogar sem som.
+• Tempo relaxado e calibração no toque nas Configurações.
+• Opção de menos movimento.
+
+Sem anúncios, sem conta, sem rastreamento, e funciona offline. Em português e inglês.
+
+O jogo é de código aberto (MIT). A arte, os sons e as músicas são obras CC0 de Pixel-boy e AAA, Shade e Tricks & Traps.

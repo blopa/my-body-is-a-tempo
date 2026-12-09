@@ -18,7 +18,8 @@ type Props = {
   wallet: number;
   loading: boolean;
   audio: boolean;
-  backUrl: string;
+  /** The page the game was reached from. The app has none, so no link. */
+  backUrl?: string;
   resumeUrl: string;
   onPlay: () => void;
   onTrack: (id: string) => void;
@@ -52,10 +53,12 @@ export default function TitleScreen(p: Props) {
   return (
     <div ref={root} className="rg-dim-fade absolute inset-0 z-20 flex flex-col items-center gap-3 p-4">
       <div className="flex w-full items-start justify-between gap-2">
-        <a href={p.backUrl} className="rg-quiet rg-small">
-          {t.back}
-        </a>
-        <button type="button" className="rg-quiet rg-help shrink-0" aria-label={t.menu_how} title={t.menu_how} onClick={p.onHelp}>
+        {p.backUrl && (
+          <a href={p.backUrl} className="rg-quiet rg-small">
+            {t.back}
+          </a>
+        )}
+        <button type="button" className="rg-quiet rg-help ml-auto shrink-0" aria-label={t.menu_how} title={t.menu_how} onClick={p.onHelp}>
           <span aria-hidden>?</span>
         </button>
       </div>
