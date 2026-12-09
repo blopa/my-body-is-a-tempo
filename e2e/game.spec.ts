@@ -40,6 +40,11 @@ test("a first visit opens on an intro: Sounds good starts the tutorial, and the 
   await expect(intro).toContainText("Reading a bunch of text is indeed very boring.");
   await expect(intro.getByRole("link", { name: "Nah, take me to your portfolio" })).toHaveAttribute("href", "https://pablo.gg/en/portfolio/");
   await expect(page.getByRole("button", { name: "Play", exact: true })).toBeHidden();
+  // The song for the first run can be picked right here.
+  const song = intro.getByRole("group", { name: "Track" });
+  const first = await song.textContent();
+  await song.getByRole("button", { name: "Next track" }).click();
+  await expect(song).not.toHaveText(first ?? "");
   await intro.getByRole("button", { name: "Sounds good" }).click();
   await expect(page.getByRole("button", { name: "Skip tutorial" })).toBeVisible();
   // Answered once: the next visit opens on the title.

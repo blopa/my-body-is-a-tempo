@@ -17,7 +17,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 };
 
+// "cover": the game draws over the whole screen, behind a camera hole or notch too (globals.css --safe-top).
 export const viewport: Viewport = {
+  viewportFit: "cover",
   themeColor: "#131b1b",
 };
 

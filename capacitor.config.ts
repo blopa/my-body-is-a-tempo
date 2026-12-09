@@ -9,8 +9,9 @@ const config: CapacitorConfig = {
   // The game's ink color (app/globals.css), so nothing white shows before the page does.
   backgroundColor: "#131b1b",
   plugins: {
-    // A game takes the whole screen. Capacitor still keeps the page clear of a notch or camera hole.
-    SystemBars: { hidden: true, style: "DARK" },
+    // A game takes the whole screen, behind a notch or camera hole too. Left to itself Capacitor pads the page away
+    // from them (a black band at the top); the page keeps its own text and buttons clear instead (globals.css).
+    SystemBars: { hidden: true, style: "DARK", insetsHandling: "disable" },
   },
 };
 

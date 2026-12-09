@@ -20,7 +20,7 @@ export default function TouchControls({ mode, t, onPress }: Props) {
     <button
       type="button"
       aria-label={label}
-      className={`rg-zone pointer-events-auto flex flex-1 select-none flex-col items-center justify-end gap-1 pb-3 [-webkit-tap-highlight-color:transparent] [touch-action:none] ${fight ? "rg-zone-fight" : ""}`}
+      className={`rg-zone pointer-events-auto flex flex-1 select-none flex-col items-center justify-end gap-1 pb-[calc(0.75rem+var(--safe-bottom))] [-webkit-tap-highlight-color:transparent] [touch-action:none] ${fight ? "rg-zone-fight" : ""}`}
       onPointerDown={(event: PointerEvent<HTMLButtonElement>) => {
         event.preventDefault();
         // One press per pointer: a finger that stays down never repeats.

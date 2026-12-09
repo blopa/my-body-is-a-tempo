@@ -27,7 +27,7 @@ export default function Toasts({ bus, entries, t }: { bus: Emitter<ResumeGameEve
   const entry = entries.find((item) => item.id === current);
   if (!entry) return null;
   return (
-    <div className="pointer-events-none absolute inset-x-2 top-[calc(var(--px)*24)] z-20" role="status" aria-live="polite">
+    <div className="pointer-events-none absolute inset-x-2 top-[calc(var(--px)*24+var(--safe-top))] z-20" role="status" aria-live="polite">
       {/* Steps down into place, and fades in its last quarter instead of vanishing. Keyed, so each find starts over. */}
       <div key={current} className="rg-dialog rg-toast mx-auto max-w-[calc(var(--px)*150)]" style={{ "--life": `${SHOWN_MS}ms` } as CSSProperties}>
         <div className="rg-small rg-accent uppercase">{t.toast_found}</div>

@@ -118,8 +118,11 @@ It needs ImageMagick and Playwright's Chromium (`npx playwright install chromium
 - **Routes:** Capacitor answers any path without a file extension with the root `index.html`, which here is the
   language redirect, so `/en/` would redirect to itself. `StaticExportWebViewClient.java` serves folders from their
   own `index.html`.
-- **Full screen:** the system bars are hidden (`capacitor.config.ts`), and the full screen button and the link back to
-  the blog are not shown (`lib/native.ts`).
+- **Full screen:** the system bars are hidden and the page draws behind a camera hole or notch (`capacitor.config.ts`;
+  the screens keep clear of it with `--safe-top` in `app/globals.css`). The full screen button and the link back to the
+  blog are not shown (`lib/native.ts`).
+- **First launch:** there is no newcomers' intro ("play, or see the portfolio?"): the app opens on the title screen,
+  and the first Play starts the tutorial.
 - **Back button:** closes a panel, pauses or resumes a run, goes from the game over to the title, and from the title
   puts the app in the background.
 - **Links** to other sites open in the phone's browser (Capacitor does this).

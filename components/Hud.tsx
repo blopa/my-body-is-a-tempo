@@ -56,7 +56,7 @@ export default function Hud({ hud, t, bus, fightHint = true }: Props) {
   const label = { perfect: t.judge_perfect, good: t.judge_good, miss: t.judge_miss };
   const tone = { perfect: "rg-perfect", good: "rg-good", miss: "rg-miss" };
   return (
-    <div className="rg-outlined pointer-events-none absolute inset-0 select-none p-2">
+    <div className="rg-outlined pointer-events-none absolute inset-0 select-none p-2 pt-[calc(0.5rem+var(--safe-top))]">
       {/* Clear of the pause button in the corner. */}
       <div className="ml-[calc(var(--px)*26)] flex items-start justify-between gap-2">
         <Hearts hp={hud.hp} maxHp={hud.maxHp} />

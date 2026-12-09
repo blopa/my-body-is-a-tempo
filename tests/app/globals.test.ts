@@ -21,6 +21,11 @@ describe("app/globals.css", () => {
     expect(dialog).toMatch(/padding: var\(--px\) calc\(var\(--px\) \* 3\);/);
   });
 
+  it("measures how far a camera hole and a home indicator reach, for the screens to keep clear of", () => {
+    expect(rule(".resume-ui")).toMatch(/--safe-top: env\(safe-area-inset-top, 0px\);/);
+    expect(rule(".resume-ui")).toMatch(/--safe-bottom: env\(safe-area-inset-bottom, 0px\);/);
+  });
+
   it("never lets the coin or the heart shrink in a flex row", () => {
     // Regression: a long "Coins banked" label squeezed the coin next to the shop button to a sliver.
     expect(rule(".rg-coin")).toMatch(/flex: none;/);

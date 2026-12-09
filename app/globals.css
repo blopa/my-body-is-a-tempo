@@ -63,6 +63,10 @@ body {
  * Nothing here is scaled to animate: the pixel font only moves by whole --px steps, and fades.
  */
 .resume-ui {
+  /* How far a camera hole, a notch or a home indicator reaches into the screen. The page draws behind them
+   * (viewport-fit=cover), so the screens keep their own words and buttons clear of them. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
   --px: 2px;
   --tx: 1.5px;
   --ix: 2px;

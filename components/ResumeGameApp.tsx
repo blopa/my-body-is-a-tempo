@@ -97,7 +97,10 @@ export default function ResumeGameApp({ lang, t, content, assetBase = ASSET_BASE
   // page rendered at build time (no save there, so the intro) hydrates as it is, and a returning player then gets the title.
   const introSeen = useSyncExternalStore(noSubscribe, () => save.read().introSeen, () => false);
   const [introClosed, setIntroClosed] = useState(false);
-  const intro = !introSeen && !introClosed;
+  // The Android app is already full screen, and has no blog page behind it to go back to. Nor the intro: someone who
+  // installed the game starts on the title screen.
+  const native = useSyncExternalStore(noSubscribe, isNativeApp, () => false);
+  const intro = !native && !introSeen && !introClosed;
   const introRef = useRef(intro);
   const closeIntro = useCallback(() => {
     introRef.current = false;
@@ -115,8 +118,6 @@ export default function ResumeGameApp({ lang, t, content, assetBase = ASSET_BASE
   const [zoom, setZoom] = useState(2);
   // Full screen: offered where the browser has it, followed through its own events (Escape and the system gesture exit it too).
   const canFullscreen = useSyncExternalStore(noSubscribe, fullscreenSupported, () => false);
-  // The Android app is already full screen, and has no blog page behind it to go back to.
-  const native = useSyncExternalStore(noSubscribe, isNativeApp, () => false);
   const fullscreen = useSyncExternalStore(onFullscreenChange, isFullscreen, () => false);
   // The keyboard handler reads this, not the state: a key pressed right after a screen opens must see it open.
   const overlayRef = useRef<Overlay>(null);
@@ -294,8 +295,9 @@ export default function ResumeGameApp({ lang, t, content, assetBase = ASSET_BASE
     await startRun("run");
   };
 
-  // The title screen plays a quiet preview of the track picked, and stops when something else takes the screen.
-  const previewing = phase === "title" && !overlay && !intro;
+  // The title screen (and the intro before it) plays a quiet preview of the track picked, and stops when something
+  // else takes the screen.
+  const previewing = phase === "title" && !overlay;
   useEffect(() => {
     session?.transport.preview(previewing);
     return () => session?.transport.preview(false);
@@ -343,8 +345,8 @@ export default function ResumeGameApp({ lang, t, content, assetBase = ASSET_BASE
         stepBack(session);
         return;
       }
-      // On the title screen the side arrows switch the track.
-      if (session.phase === "title" && !overlayRef.current && !introRef.current && !(event.target instanceof HTMLInputElement)) {
+      // On the title screen, and on the intro before it, the side arrows switch the track.
+      if (session.phase === "title" && !overlayRef.current && !(event.target instanceof HTMLInputElement)) {
         const step = event.code === "ArrowLeft" || event.code === "KeyA" ? -1 : event.code === "ArrowRight" || event.code === "KeyD" ? 1 : 0;
         if (step) {
           event.preventDefault();
@@ -384,7 +386,7 @@ export default function ResumeGameApp({ lang, t, content, assetBase = ASSET_BASE
         {phase === "playing" && (
           <>
             <Hud hud={hud} t={t} bus={bus} fightHint={!tutorial && fightsWon < FIGHT_HINT_FIGHTS} />
-            <button type="button" className="rg-btn rg-small absolute top-2 left-2 z-10 !min-h-[calc(var(--px)*12)]" aria-label={t.pause_title} onClick={() => void session?.pause()}>
+            <button type="button" className="rg-btn rg-small absolute top-[calc(0.5rem+var(--safe-top))] left-2 z-10 !min-h-[calc(var(--px)*12)]" aria-label={t.pause_title} onClick={() => void session?.pause()}>
               <span aria-hidden>II</span>
             </button>
             <TouchControls mode={hud.mode} t={t} onPress={(action, timeStamp) => session?.press(action, timeStamp)} />
@@ -396,7 +398,7 @@ export default function ResumeGameApp({ lang, t, content, assetBase = ASSET_BASE
           </>
         )}
         <Toasts bus={bus} entries={content.entries} t={t} />
-        {phase === "title" && !overlay && intro && <IntroScreen t={t} loading={loading} resumeUrl={resumeUrl} onPlay={play} />}
+        {phase === "title" && !overlay && intro && <IntroScreen t={t} loading={loading} resumeUrl={resumeUrl} tracks={content.tracks} track={settings.track} onTrack={changeTrack} onPlay={play} />}
         {phase === "title" && !overlay && !intro && (
           <TitleScreen
             t={t}

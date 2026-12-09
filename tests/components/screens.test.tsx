@@ -349,9 +349,21 @@ describe("ShopScreen", () => {
 });
 
 describe("IntroScreen", () => {
+  const picker = { tracks, track: "extended", onTrack: vi.fn() };
+
+  it("offers the song to play to, between two arrows", () => {
+    const onTrack = vi.fn();
+    const two = [...tracks, { ...tracks[0], id: "other", name: "Other" }];
+    render(<IntroScreen t={t} loading={false} resumeUrl="/en/portfolio/" tracks={two} track="extended" onTrack={onTrack} onPlay={vi.fn()} />);
+    const group = screen.getByRole("group", { name: t.menu_track });
+    expect(group.textContent).toContain("Extended");
+    fireEvent.click(within(group).getByRole("button", { name: t.menu_track_next }));
+    expect(onTrack).toHaveBeenLastCalledWith("other");
+  });
+
   it("says why in two lines, then offers the game or the portfolio", () => {
     const onPlay = vi.fn();
-    render(<IntroScreen t={t} loading={false} resumeUrl="/en/portfolio/" onPlay={onPlay} />);
+    render(<IntroScreen t={t} loading={false} resumeUrl="/en/portfolio/" {...picker} onPlay={onPlay} />);
     const dialog = screen.getByRole("dialog", { name: t.title });
     expect(dialog.textContent).toContain(t.intro_boring);
     expect(dialog.textContent).toContain(t.intro_pitch);
@@ -363,15 +375,15 @@ describe("IntroScreen", () => {
   });
 
   it("cannot start while loading, and takes the focus once it can", () => {
-    const view = render(<IntroScreen t={t} loading resumeUrl="/en/portfolio/" onPlay={vi.fn()} />);
+    const view = render(<IntroScreen t={t} loading resumeUrl="/en/portfolio/" {...picker} onPlay={vi.fn()} />);
     const button = screen.getByRole("button", { name: t.loading }) as HTMLButtonElement;
     expect(button.disabled).toBe(true);
-    view.rerender(<IntroScreen t={t} loading={false} resumeUrl="/en/portfolio/" onPlay={vi.fn()} />);
+    view.rerender(<IntroScreen t={t} loading={false} resumeUrl="/en/portfolio/" {...picker} onPlay={vi.fn()} />);
     expect(document.activeElement).toBe(screen.getByRole("button", { name: t.intro_yes }));
   });
 
   it("moves between its two choices with the arrows", () => {
-    render(<IntroScreen t={t} loading={false} resumeUrl="/en/portfolio/" onPlay={vi.fn()} />);
+    render(<IntroScreen t={t} loading={false} resumeUrl="/en/portfolio/" {...picker} onPlay={vi.fn()} />);
     down("ArrowDown");
     expect(document.activeElement).toBe(screen.getByRole("link", { name: t.intro_no }));
     down("ArrowDown");
@@ -380,7 +392,7 @@ describe("IntroScreen", () => {
 
   it("leaves the focus alone on a touch screen", () => {
     touchScreen();
-    render(<IntroScreen t={t} loading={false} resumeUrl="/en/portfolio/" onPlay={vi.fn()} />);
+    render(<IntroScreen t={t} loading={false} resumeUrl="/en/portfolio/" {...picker} onPlay={vi.fn()} />);
     expect(document.activeElement).not.toBe(screen.getByRole("button", { name: t.intro_yes }));
     vi.unstubAllGlobals();
   });

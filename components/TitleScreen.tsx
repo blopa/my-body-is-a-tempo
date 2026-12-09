@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 import type { ResumeGameStrings } from "@/lib/content";
 import { fmt } from "@/lib/format";
 import { isTouchDevice } from "@/lib/fullscreen";
-import { type TrackDef, stepTrack } from "@/lib/tracks";
+import type { TrackDef } from "@/lib/tracks";
+import TrackPicker from "./TrackPicker";
 import { useMenuKeys } from "./useMenuKeys";
 
 type Props = {
@@ -48,10 +49,8 @@ export default function TitleScreen(p: Props) {
     if (p.loading || isTouchDevice()) return;
     if (!root.current?.contains(document.activeElement)) playRef.current?.focus();
   }, [p.loading]);
-  const current = p.tracks.find((track) => track.id === p.track) ?? p.tracks[0];
-  const pick = (step: number) => p.onTrack(stepTrack(p.tracks, p.track, step));
   return (
-    <div ref={root} className="rg-dim-fade absolute inset-0 z-20 flex flex-col items-center gap-3 p-4">
+    <div ref={root} className="rg-dim-fade absolute inset-0 z-20 flex flex-col items-center gap-3 p-4 pt-[calc(1rem+var(--safe-top))] pb-[calc(1rem+var(--safe-bottom))]">
       <div className="flex w-full items-start justify-between gap-2">
         {p.backUrl && (
           <a href={p.backUrl} className="rg-quiet rg-small">
@@ -67,21 +66,7 @@ export default function TitleScreen(p: Props) {
         <button ref={playRef} type="button" className="rg-btn rg-btn-big" onClick={p.onPlay} disabled={p.loading} autoFocus data-nav-default>
           {p.loading ? t.loading : t.menu_play}
         </button>
-        {current && (
-          // Left out of the up and down order: the side arrows switch the track from anywhere on this screen.
-          <div className="rg-outlined flex w-full items-center justify-between gap-1" role="group" aria-label={t.menu_track} data-nav-skip>
-            <button type="button" className="rg-arrow" aria-label={t.menu_track_prev} onClick={() => pick(-1)} />
-            <div className="min-w-0 flex-1 text-center" aria-live="polite">
-              <p className="truncate">{current.name}</p>
-              {/* A long artist name gives way, the tempo never does. */}
-              <p className="rg-dim-text rg-small flex justify-center gap-1 whitespace-nowrap">
-                <span className="min-w-0 truncate">{current.artist}</span>
-                <span className="shrink-0">· {Math.round(current.bpm)} BPM</span>
-              </p>
-            </div>
-            <button type="button" className="rg-arrow rg-arrow-next" aria-label={t.menu_track_next} onClick={() => pick(1)} />
-          </div>
-        )}
+        <TrackPicker t={t} tracks={p.tracks} track={p.track} onTrack={p.onTrack} />
         <button type="button" className="rg-btn" onClick={p.onLog} aria-label={`${t.menu_log} · ${fmt(t.menu_found, { found: p.found, total: p.total })}`}>
           {/* Plain text, so a long name (Diário de carreira) wraps with its count instead of beside it. */}
           <span>
