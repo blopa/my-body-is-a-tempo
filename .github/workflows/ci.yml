@@ -1,0 +1,25 @@
+name: CI
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      # Fetches the blog's portfolio first (CI is strict: no fallback to the saved copy) and checks the Career Log
+      # against it, so a portfolio edit that breaks a memory fails here.
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /my-body-is-a-tempo

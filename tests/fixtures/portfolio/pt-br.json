@@ -1,0 +1,93 @@
+{
+  "work": [
+    {
+      "id": "acme",
+      "name": "Acme",
+      "url": "https://example.com",
+      "start": "2023-05",
+      "summary": "Emprego atual.",
+      "highlights": [
+        "Lancei `código`."
+      ],
+      "stack": [
+        "TypeScript"
+      ]
+    },
+    {
+      "id": "old-company",
+      "name": "Empresa antiga",
+      "start": "2020",
+      "end": "2022",
+      "summary": "Old job.",
+      "highlights": [],
+      "stack": []
+    }
+  ],
+  "featured": [
+    {
+      "id": "big",
+      "name": "Big project",
+      "years": {
+        "start": 2021,
+        "end": "now"
+      },
+      "description": "O grandão.",
+      "highlights": [
+        "Usa texto em **negrito**."
+      ],
+      "stack": [
+        "React",
+        "TypeScript"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/blopa/big"
+        },
+        {
+          "label": "Linha do tempo",
+          "url": "/en/zelda-timeline/"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "new-tool",
+      "name": "New tool",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "description": "Uma ferramenta.",
+      "highlights": [],
+      "stack": [],
+      "links": []
+    },
+    {
+      "id": "old-game",
+      "name": "Old game",
+      "years": {
+        "start": 2020,
+        "end": 2020
+      },
+      "description": "A game.",
+      "highlights": [],
+      "stack": [],
+      "links": []
+    }
+  ],
+  "recognition": [
+    {
+      "id": "award-2024",
+      "year": 2024,
+      "summary": "Wrote it."
+    },
+    {
+      "id": "award-2021",
+      "year": 2021,
+      "summary": "Won it.",
+      "url": "https://example.com/award"
+    }
+  ]
+}

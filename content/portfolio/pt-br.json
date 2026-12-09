@@ -1,0 +1,660 @@
+{
+  "work": [
+    {
+      "id": "zenkai-zone",
+      "name": "Zenkai Zone",
+      "url": "https://zenkaizone.com",
+      "start": "2025-01",
+      "summary": "Minha loja de colecionáveis e jogos retrô, aberta em janeiro de 2025. Mesma coisa da primeira vez: uma pessoa só, então código, produtos, fotos e embalagem são tudo comigo.",
+      "highlights": [
+        "Roda em Magento 2, com extensões minhas por cima, como a página de lojinha de RPG retrô.",
+        "Escrevi sobre como funciona a precificação no mundo dos colecionáveis, do lado de quem vende."
+      ],
+      "stack": [
+        "Magento 2",
+        "PHP",
+        "Vue.js",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "id": "fingerboard-supply",
+      "name": "Fingerboard Supply",
+      "url": "https://fingerboardsupply.com",
+      "start": "2025-01",
+      "summary": "Uma loja de fingerboard, aberta em janeiro de 2025. É a ideia da FingerStore de novo, só que agora da Europa e com quinze anos a mais sabendo o que estou fazendo.",
+      "highlights": [],
+      "stack": []
+    },
+    {
+      "id": "studocu",
+      "name": "Studocu",
+      "url": "https://www.studocu.com",
+      "start": "2018-05",
+      "summary": "Uma plataforma de estudos usada por estudantes do mundo todo. Eu entrei como o 5º desenvolvedor e fiquei enquanto o time de engenharia crescia muito.",
+      "highlights": [
+        "Minha primeira tarefa foi migrar o frontend de CoffeeScript para JSX. Depois veio TypeScript e React 18, e eu era quem topava mexer na config do Webpack.",
+        "Migrei páginas do monolito em Laravel para Next.js uma por uma, com releases graduais por cookie e um caminho de volta para o Laravel se algo quebrasse.",
+        "Fiz o Laravel e o Next.js lerem e escreverem os mesmos cookies de sessão criptografados, reimplementando o formato AES-256-CBC e HMAC do Laravel com a Web Crypto API.",
+        "No plantão de engenharia desde 2022, e migrei o monitoramento de erros do Bugsnag para o Sentry nos dois apps, atrás de uma feature flag.",
+        "Fui dono de testes A/B de ponta a ponta: implementar, ler os resultados, decidir e apagar a variante perdedora.",
+        "Liderei a guilda de frontend a partir de 2021 e fiz entrevistas técnicas que ajudaram a contratar umas 10 pessoas."
+      ],
+      "stack": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Laravel",
+        "PHP",
+        "Kubernetes",
+        "Sentry"
+      ]
+    },
+    {
+      "id": "muxi",
+      "name": "Muxi",
+      "start": "2016",
+      "end": "2018-04",
+      "summary": "Software para maquininhas de cartão, numa linguagem parecida com JavaScript rodando num runtime nativo em C. A maior parte para a Cielo, o maior cliente da empresa.",
+      "highlights": [
+        "Entreguei duas homologações da Cielo, sentado com o time de QA deles em São Paulo, e lancei com rollout gradual para uma frota de até 8 milhões de maquininhas.",
+        "Tech lead no redesign Look and Feel da Cielo, responsável pela UI inteira.",
+        "Criei o ISO-8583-Breaker, que virou a ferramenta oficial de debug da empresa, e uma ferramenta que gera as fontes bitmap das maquininhas a partir de um arquivo de fonte.",
+        "Levei pagamentos em Bitcoin nas maquininhas de uma prova de conceito mostrada em Las Vegas até virar produto, e virei o product owner dele."
+      ],
+      "stack": [
+        "JavaScript",
+        "C",
+        "ISO 8583",
+        "React Native"
+      ]
+    },
+    {
+      "id": "fingerstore",
+      "name": "FingerStore & NanoBoards",
+      "start": "2010-10",
+      "end": "2020",
+      "summary": "Os fingerboarders brasileiros não tinham loja nenhuma, então eu criei uma. Durou uma década e eu fiz tudo sozinho: código, importação, fotos, embalagem, atendimento e a comunidade.",
+      "highlights": [
+        "Lancei o primeiro e-commerce de fingerboard do Brasil em Magento 1.4, uns três meses entre a ideia e a loja no ar.",
+        "Criei a NanoBoards em 2012, minha própria marca, com gráficos licenciados de grandes marcas de skate brasileiras, e exportei para os EUA e a Europa.",
+        "Tema e módulos próprios de Magento, multi-loja, um configurador de monte-seu-setup e um upgrade de versão por ano durante cinco anos.",
+        "Aceitei Bitcoin a partir de 2014, muito antes disso ser normal para uma loja pequena."
+      ],
+      "stack": [
+        "Magento",
+        "PHP",
+        "PagSeguro",
+        "Mercado Pago"
+      ]
+    },
+    {
+      "id": "freelance",
+      "name": "Freelancer",
+      "start": "2010",
+      "end": "2015",
+      "summary": "Sites de outras pessoas, ao mesmo tempo que a minha loja. Principalmente WordPress.",
+      "highlights": [
+        "Temas e plugins de WordPress sob medida, incluindo trabalhos com WooCommerce.",
+        "Integrações com a API da Shopify para clientes."
+      ],
+      "stack": [
+        "WordPress",
+        "WooCommerce",
+        "PHP",
+        "Shopify API"
+      ]
+    },
+    {
+      "id": "first-jobs",
+      "name": "Primeiros empregos",
+      "start": "2007",
+      "end": "2010",
+      "summary": "Duas semanas limpando dados de um restaurante no Dreamweaver em 2007, depois meu primeiro emprego de programação de verdade, em C# e .NET, e depois uns meses de sites de hotel numa agência de WordPress.",
+      "highlights": [
+        "Fiz um site de imobiliária com uma área administrativa para cadastrar imóveis.",
+        "Fiz um diretório de taxistas da cidade com uma página de perfil para cada um, feito para aparecer no Google. Apareceu."
+      ],
+      "stack": [
+        "C#",
+        ".NET",
+        "WordPress",
+        "PHP"
+      ]
+    }
+  ],
+  "featured": [
+    {
+      "id": "musclog",
+      "name": "Musclog",
+      "years": {
+        "start": 2024,
+        "end": "now"
+      },
+      "description": "Um app de treino e nutrição offline-first. Sem servidor, sem conta, sem assinatura. É o meu principal produto open source, no Google Play e na web a partir do mesmo código.",
+      "highlights": [
+        "React Native e Expo Router, com WatermelonDB em cima de SQLite no Android e LokiJS na web.",
+        "Bases de alimentos de verdade (USDA e Open Food Facts), leitor de código de barras e OCR de tabela nutricional.",
+        "Peso, gordura corporal e nutrição criptografados no aparelho, com uma chave que nunca sai dele.",
+        "Portado para um cartucho de **Game Boy Color** de verdade, em C com GBDK-2020: sem float, sem malloc, 517 alimentos empacotados em bancos de ROM.",
+        "Conta repetições de barra com um sensor Bluetooth de €20 e um random forest exportado para JavaScript puro, publicado como trabalho em andamento."
+      ],
+      "stack": [
+        "React Native",
+        "Expo",
+        "TypeScript",
+        "WatermelonDB",
+        "SQLite",
+        "C"
+      ],
+      "links": [
+        {
+          "label": "Site",
+          "url": "https://musclog.app"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/blopa/musclog-app"
+        }
+      ]
+    },
+    {
+      "id": "blog-game",
+      "name": "pablo.gg, the game",
+      "years": {
+        "start": 2021,
+        "end": 2021
+      },
+      "description": "Uma versão RPG top-down deste blog. Começou como um easter egg do Konami Code e virou um template de Phaser e React com uma caixa de diálogo desenhada por cima do canvas.",
+      "highlights": [],
+      "stack": [
+        "Phaser 3",
+        "React",
+        "grid-engine",
+        "Tiled"
+      ],
+      "links": [
+        {
+          "label": "Jogar a demo",
+          "url": "https://blopa.github.io/top-down-react-phaser-game-template/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/blopa/top-down-react-phaser-game-template"
+        }
+      ]
+    },
+    {
+      "id": "resume-builder",
+      "name": "Resume Builder",
+      "years": {
+        "start": 2018,
+        "end": "now"
+      },
+      "description": "Monta um currículo a partir de uma planilha ou de um formulário gerado a partir do schema do JSON Resume. Um recrutador achou o repositório, perguntou se eu sabia React, e foi assim que eu vim parar na Holanda.",
+      "highlights": [
+        "O formulário é gerado recursivamente a partir do JSON Schema, então mudar o schema não exige mudar o código.",
+        "Os links de download são data URIs em base64, então exportar não precisa de servidor.",
+        "Ainda é a ferramenta que eu uso para o meu próprio currículo, anos depois."
+      ],
+      "stack": [
+        "React",
+        "Gatsby",
+        "Formik",
+        "JSON Schema",
+        "Material UI"
+      ],
+      "links": [
+        {
+          "label": "Site",
+          "url": "https://resume-builder.js.org"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/blopa/Resume-Builder"
+        }
+      ]
+    },
+    {
+      "id": "super-ollie",
+      "name": "Super Ollie vs Pebble Corp",
+      "years": {
+        "start": 2020,
+        "end": 2021
+      },
+      "description": "Um jogo de plataforma de skate em Phaser 3 onde o vilão é uma empresa tentando proibir o skate. Não está terminado, mas cada passo está documentado em 23 devlogs públicos.",
+      "highlights": [
+        "As regras do jogo ficam nas propriedades dos tiles e objetos do Tiled, e colisores, gatilhos e caminhos da IA são gerados a partir delas em tempo de execução.",
+        "Reescrevi a IA dos inimigos, trocando checagens de tile a cada frame por colisores calculados uma vez só, porque a primeira versão não escalava.",
+        "Criei minhas próprias ferramentas de build: geração de sprite atlas, extrusão de tileset e um transform de Webpack que embute os tilesets do Tiled.",
+        "Escadas, barras para se pendurar, plataformas móveis, checkpoints, clima, traduções e uma versão para celular com controles na tela."
+      ],
+      "stack": [
+        "Phaser 3",
+        "JavaScript",
+        "Tiled",
+        "Webpack",
+        "Cordova"
+      ],
+      "links": [
+        {
+          "label": "Jogar o build",
+          "url": "https://blopa.github.io/super-ollie-game/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/blopa/super-ollie-game"
+        }
+      ]
+    },
+    {
+      "id": "home-finder",
+      "name": "Home Finder",
+      "years": {
+        "start": 2022,
+        "end": 2023
+      },
+      "description": "Alertas gratuitos de aluguel para sete sites imobiliários holandeses, criado porque pagar por alertas no meio de uma crise de moradia me deixou puto.",
+      "highlights": [
+        "O GitHub Actions faz o scraping a cada hora, um Google Form faz o cadastro e uma planilha do Google é o banco de dados.",
+        "A infraestrutura custa €0, de propósito: o plano gratuito era a arquitetura.",
+        "Começou como `funda-scraper`, o meu script de Puppeteer e Telegram da época em que eu procurava casa."
+      ],
+      "stack": [
+        "Node.js",
+        "Puppeteer",
+        "GitHub Actions",
+        "Google Sheets",
+        "Gatsby"
+      ],
+      "links": [
+        {
+          "label": "Site",
+          "url": "https://werules.github.io/home-finder/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/WeRules/home-finder"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "pablo-gg",
+      "name": "pablo.gg",
+      "years": {
+        "start": 2008,
+        "end": "now"
+      },
+      "description": "Este blog, que custa $0 de hospedagem. Os comentários vêm de um Google Form, a busca roda offline no navegador, todo post também é um arquivo JSON estático e o Medium importa o código como gists.",
+      "highlights": [],
+      "stack": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "GitHub Actions",
+        "GitHub Pages"
+      ],
+      "links": []
+    },
+    {
+      "id": "game-shop",
+      "name": "GameShop",
+      "years": {
+        "start": 2025,
+        "end": 2025
+      },
+      "description": "Uma extensão de Magento 2 que transforma a minha loja numa lojinha de RPG retrô, com vendedor e menus, em cima de endpoints REST próprios.",
+      "highlights": [],
+      "stack": [
+        "Magento 2",
+        "PHP",
+        "Vue.js",
+        "Tailwind CSS"
+      ],
+      "links": [
+        {
+          "label": "Loja",
+          "url": "https://zenkaizone.com/game-shop"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/blopa/magento-2-retro-game-shop-page"
+        }
+      ]
+    },
+    {
+      "id": "description-autofill",
+      "name": "Magento short description autofill",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "description": "Um clique no admin do Magento e a IA escreve a descrição do produto, com OpenAI ou Gemini e um system prompt configurável.",
+      "highlights": [],
+      "stack": [
+        "Magento 2",
+        "PHP",
+        "OpenAI",
+        "Gemini"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/blopa/magento-short-description-autofill"
+        }
+      ]
+    },
+    {
+      "id": "manga-converter",
+      "name": "manga-converter",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "description": "Espelha páginas de mangá para ler da esquerda para a direita. O easyOCR acha o texto, PIL e NumPy recortam, espelham a página e colocam o texto de volta.",
+      "highlights": [],
+      "stack": [
+        "Python",
+        "easyOCR",
+        "PIL",
+        "NumPy"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/blopa/manga-converter"
+        }
+      ]
+    },
+    {
+      "id": "work-hours",
+      "name": "Side-project hours tracker",
+      "years": {
+        "start": 2024,
+        "end": 2024
+      },
+      "description": "Um script de Node.js que estima quantas horas eu gastei num projeto pessoal a partir do histórico do git. Me arrependi de rodar.",
+      "highlights": [],
+      "stack": [
+        "Node.js",
+        "simple-git"
+      ],
+      "links": []
+    },
+    {
+      "id": "instagram-reels",
+      "name": "Instagram Reels on autopilot",
+      "years": {
+        "start": 2023,
+        "end": 2023
+      },
+      "description": "Scripts de Node.js que postam Reels pela Graph API, geram as thumbnails e fazem o GPT escrever tutoriais de programação em JSON com function calling.",
+      "highlights": [],
+      "stack": [
+        "Node.js",
+        "OpenAI",
+        "ffmpeg",
+        "Instagram Graph API"
+      ],
+      "links": []
+    },
+    {
+      "id": "google-fit-telegram",
+      "name": "google-fit-telegram",
+      "years": {
+        "start": 2023,
+        "end": 2023
+      },
+      "description": "Puxa 30 dias de peso, gordura corporal e nutrição da Google Fitness API, calcula o meu TDEE real e manda no Telegram todo dia. Roda num cron do GitHub Actions, sem servidor.",
+      "highlights": [],
+      "stack": [
+        "Node.js",
+        "Google Fitness API",
+        "Telegram Bot API",
+        "GitHub Actions"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/blopa/google-fit-telegram"
+        }
+      ]
+    },
+    {
+      "id": "code-video-creator",
+      "name": "code-video-creator",
+      "years": {
+        "start": 2021,
+        "end": 2021
+      },
+      "description": "Transforma trechos de código em vídeos que se digitam sozinhos, gravando uma página React no Puppeteer em 1920x1080.",
+      "highlights": [],
+      "stack": [
+        "Node.js",
+        "Puppeteer",
+        "React",
+        "Prism"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/blopa/code-video-creator"
+        }
+      ]
+    },
+    {
+      "id": "space-train-trader",
+      "name": "Space Train Trader",
+      "years": {
+        "start": 2021,
+        "end": 2021
+      },
+      "description": "Meu jogo na GMTK Game Jam 2021, feito em equipe em 48 horas. Comércio. No espaço. Num trem!",
+      "highlights": [],
+      "stack": [
+        "Game jam",
+        "JavaScript"
+      ],
+      "links": [
+        {
+          "label": "itch.io",
+          "url": "https://shamps.itch.io/space-train-trader"
+        }
+      ]
+    },
+    {
+      "id": "mecha-mayhem",
+      "name": "MechaMayhem",
+      "years": {
+        "start": 2020,
+        "end": 2020
+      },
+      "description": "Meu jogo na GMTK Game Jam 2020, um jogo de ação para navegador feito em equipe em 48 horas.",
+      "highlights": [],
+      "stack": [
+        "Game jam",
+        "Phaser",
+        "JavaScript"
+      ],
+      "links": [
+        {
+          "label": "itch.io",
+          "url": "https://shamps.itch.io/mechamayhem"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/blopa/mecha-mayhem"
+        }
+      ]
+    },
+    {
+      "id": "gatsby-starters",
+      "name": "Gatsby starters and JAMStack tools",
+      "years": {
+        "start": 2020,
+        "end": 2020
+      },
+      "description": "Starters tirados do antigo build em Gatsby deste blog, mais um encurtador de URL sem backend.",
+      "highlights": [],
+      "stack": [
+        "Gatsby",
+        "React",
+        "Material UI"
+      ],
+      "links": [
+        {
+          "label": "Starter de blog",
+          "url": "https://github.com/blopa/gatsby-material-ui-blog-starter"
+        },
+        {
+          "label": "Encurtador de URL",
+          "url": "https://github.com/blopa/jamstack-url-shortener"
+        }
+      ]
+    },
+    {
+      "id": "gotinha",
+      "name": "Gotinha",
+      "years": {
+        "start": 2019,
+        "end": 2019
+      },
+      "description": "Meu primeiro jogo terminado, feito e publicado no Google Play em duas semanas, nas férias de Natal de 2019. A arte e o áudio também são meus.",
+      "highlights": [],
+      "stack": [
+        "Phaser 3",
+        "JavaScript",
+        "Cordova"
+      ],
+      "links": [
+        {
+          "label": "Jogar",
+          "url": "https://blopa.github.io/gotinha/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/blopa/gotinha"
+        }
+      ]
+    },
+    {
+      "id": "iso-8583-breaker",
+      "name": "ISO-8583-Breaker",
+      "years": {
+        "start": 2018,
+        "end": 2018
+      },
+      "description": "Um debugger para ISO 8583, o protocolo hexadecimal que as maquininhas de cartão usam. Eu escrevi para aprender o protocolo na Muxi, e virou a ferramenta oficial da empresa.",
+      "highlights": [],
+      "stack": [
+        "ISO 8583",
+        "Payments",
+        "JavaScript"
+      ],
+      "links": [
+        {
+          "label": "Abrir",
+          "url": "https://muxidev.github.io/iso_breaker/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/muxidev/ISO-8583-Breaker"
+        }
+      ]
+    },
+    {
+      "id": "contract-builder",
+      "name": "Contract Builder",
+      "years": {
+        "start": 2017,
+        "end": 2017
+      },
+      "description": "Feito para uma amiga advogada que levava uma hora por contrato. Agora ela leva menos de cinco minutos.",
+      "highlights": [],
+      "stack": [
+        "Vue.js",
+        "JavaScript"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/blopa/Contract-Builder"
+        }
+      ]
+    },
+    {
+      "id": "magento-chatbot",
+      "name": "Magento Chatbot",
+      "years": {
+        "start": 2017,
+        "end": 2017
+      },
+      "description": "Conecta uma loja Magento a apps de chat para as pessoas navegarem e comprarem pelo chat, com o wit.ai entendendo o que o cliente quis dizer. Meu repositório mais popular por anos.",
+      "highlights": [],
+      "stack": [
+        "PHP",
+        "Magento",
+        "wit.ai",
+        "Chatbots"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/blopa/Magento-Chatbot"
+        }
+      ]
+    },
+    {
+      "id": "shop-botifier",
+      "name": "Shop Botifier",
+      "years": {
+        "start": 2016,
+        "end": 2016
+      },
+      "description": "Ganhou a VanHackathon 2016 com o time WeRules: um bot de Telegram que cria um bot de loja Shopify dedicado para cada lojista, sob demanda.",
+      "highlights": [],
+      "stack": [
+        "Python",
+        "Telegram Bot API",
+        "Shopify API"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/VanHackathon/botStoreGenesis"
+        }
+      ]
+    }
+  ],
+  "recognition": [
+    {
+      "id": "laravel-cookies-article",
+      "year": 2024,
+      "summary": "Artigo no blog Studocu Tech sobre fazer os dois apps compartilharem a mesma sessão.",
+      "url": "https://medium.com/studocu-techblog/sharing-encrypted-laravel-cookies-with-next-js-8d270c19df6a"
+    },
+    {
+      "id": "studocu-hackathon-2022",
+      "year": 2022,
+      "summary": "Um chatbot com GPT-3 dentro do visualizador de documentos, que respondia perguntas sobre o documento que você estava lendo, antes do ChatGPT existir."
+    },
+    {
+      "id": "studocu-hackathon-2021",
+      "year": 2021,
+      "summary": "Terceiro lugar no hackathon da empresa, que eu participei quase todo ano."
+    },
+    {
+      "id": "vanhack-2016",
+      "year": 2016,
+      "summary": "Ganhei com o time WeRules e o Shop Botifier, uma fábrica de bots de Telegram para lojas Shopify.",
+      "url": "https://github.com/VanHackathon/botStoreGenesis"
+    },
+    {
+      "id": "games-press",
+      "year": 2012,
+      "summary": "Cobri a E3 em Los Angeles para sites brasileiros e planejei a viagem do time, depois Gamescom e Summer Game Fest 2023. Sem receber, além do trabalho fixo."
+    }
+  ]
+}

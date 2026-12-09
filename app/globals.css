@@ -1,0 +1,562 @@
+@import "tailwindcss";
+
+/* The fonts are next/font variables set on <html> (lib/fonts.ts). */
+@theme inline {
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: var(--font-press-start), var(--font-roboto), monospace;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  /* The pack's ink color: what shows around the game on a wide window. */
+  background: #131b1b;
+  color: #fff6e8;
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif;
+}
+
+/*
+ * The GNAF splash both games boot behind (components/GnafSplash.tsx). The logo is drawn for a dark ground and its colors
+ * come from the dark grey, so the ground and the text are fixed here, like the game tokens above, and do not follow the
+ * theme: a white G on the light theme's grey would be gone.
+ */
+.gnaf-splash {
+  --splash-bg: #212121; /* grey 900 */
+  --splash-ink: #f5f5f5; /* grey 100 */
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  background: var(--splash-bg);
+  color: var(--splash-ink);
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s;
+}
+.gnaf-splash img {
+  width: min(80vw, 36rem);
+  height: auto;
+}
+.gnaf-splash[data-hidden] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gnaf-splash {
+    transition: none;
+  }
+}
+
+/*
+ * My Body Is a Tempo, the résumé game (components/resume-game): its screens are drawn with the Ninja Adventure pack's
+ * "Theme Wood" nine-slice art, like the game itself, not with the site theme, and with Press Start 2P, the pixel font
+ * of the other game. ResumeGameApp sets --px (the canvas's whole zoom: one game pixel), --tx (the zoom of the text: the
+ * font is drawn on an 8 px grid, so sizes are multiples of 8 text pixels) and --ix (the whole zoom of the small sprites
+ * in the text) on the root (lib/resume-game/pixel.ts). The colors are the pack's palette; the five of the effects (perfect,
+ * good, miss, danger, heal) are the scene's too, lib/resume-game/feel.ts FX_COLOR, and a test keeps them equal.
+ * Nothing here is scaled to animate: the pixel font only moves by whole --px steps, and fades.
+ */
+.resume-ui {
+  --px: 2px;
+  --tx: 1.5px;
+  --ix: 2px;
+  --rg-ink: #131b1b;
+  --rg-text: #fff6e8;
+  --rg-text-dim: #f1c9a0;
+  --rg-accent: #ffad55;
+  --rg-hot: #f06733;
+  --rg-wood: #9b513c;
+  --rg-dark: #46402e;
+  --rg-paper: #f2eaf1;
+  --rg-paper-ink: #3d2a2c;
+  --rg-paper-dim: #8a5a4a;
+  --rg-perfect: #ffe18d;
+  --rg-good: #79b8ce;
+  --rg-miss: #bfa79d;
+  --rg-danger: #e0394c;
+  --rg-heal: #98df3b;
+  --rg-dim: rgb(19 27 27 / 0.72);
+  /* A one-pixel outline, for text over the game. */
+  --rg-outline: var(--tx) 0 0 var(--rg-ink), calc(var(--tx) * -1) 0 0 var(--rg-ink), 0 var(--tx) 0 var(--rg-ink), 0 calc(var(--tx) * -1) 0 var(--rg-ink);
+  font-family: var(--font-pixel);
+  font-size: calc(var(--tx) * 8);
+  line-height: calc(var(--tx) * 12);
+  color: var(--rg-text);
+  -webkit-font-smoothing: none;
+  /* A word longer than its box (a title in Portuguese on a small phone) breaks instead of running out of it. */
+  overflow-wrap: break-word;
+}
+.resume-ui button,
+.resume-ui input,
+.resume-ui select {
+  font: inherit;
+}
+/* Every size is a whole number of the font's 8 text pixels, or a half: 6, 8, 12, 16 and 32. */
+.resume-ui .rg-small {
+  font-size: calc(var(--tx) * 6);
+  line-height: calc(var(--tx) * 10);
+}
+.resume-ui .rg-big {
+  font-size: calc(var(--tx) * 12);
+  line-height: calc(var(--tx) * 16);
+}
+.resume-ui .rg-huge {
+  font-size: calc(var(--tx) * 16);
+  line-height: calc(var(--tx) * 20);
+}
+.resume-ui .rg-giant {
+  font-size: calc(var(--tx) * 32);
+  line-height: calc(var(--tx) * 36);
+}
+/* Long text (what the Career Log says about a job) reads better in the site font. */
+.resume-ui .rg-prose {
+  font-family: var(--font-roboto), sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  -webkit-font-smoothing: auto;
+}
+.rg-outlined {
+  text-shadow: var(--rg-outline);
+}
+.rg-dim {
+  background: var(--rg-dim);
+}
+.rg-dim-fade {
+  background: linear-gradient(to bottom, var(--rg-dim), transparent 35%, transparent 60%, var(--rg-dim));
+}
+.rg-title {
+  color: var(--rg-accent);
+  text-shadow: var(--rg-outline), 0 calc(var(--px) * 3) 0 var(--rg-wood), calc(var(--px) * 1) calc(var(--px) * 3) 0 var(--rg-ink), calc(var(--px) * -1) calc(var(--px) * 3) 0 var(--rg-ink), 0 calc(var(--px) * 4) 0 var(--rg-ink);
+}
+.rg-accent {
+  color: var(--rg-accent);
+}
+.rg-dim-text {
+  color: var(--rg-text-dim);
+}
+.rg-perfect { color: var(--rg-perfect); }
+.rg-good { color: var(--rg-good); }
+.rg-miss { color: var(--rg-miss); }
+.rg-danger { color: var(--rg-danger); }
+.rg-heal { color: var(--rg-heal); }
+
+/*
+ * The popups over the dungeon (components/resume-game/Callouts.tsx): a number rises a pixel of the dungeon at a time
+ * and fades, a banner drops into place in three steps and fades. The grade of a press (Hud.tsx) hops once over the beat
+ * bar, the combo hops when it grows, and a panel or a find steps in. Steps, not curves: the text moves like the sprites.
+ */
+.rg-float {
+  transform: translate(-50%, -50%);
+  animation:
+    rg-rise var(--life) steps(11, end) both,
+    rg-fade var(--life) linear both;
+}
+.rg-banner {
+  transform: translateY(-50%);
+  animation:
+    rg-drop var(--life) linear both,
+    rg-fade-late var(--life) linear both;
+}
+.rg-judge {
+  transform: translate(-50%, -50%);
+  animation: rg-judge var(--life) linear both;
+}
+.rg-hop {
+  display: inline-block;
+  animation: rg-hop 140ms steps(1, end) both;
+}
+.rg-enter {
+  animation: rg-enter 150ms steps(2, end) both;
+}
+.rg-toast {
+  animation:
+    rg-enter-down 150ms steps(2, end) both,
+    rg-fade-late var(--life) linear both;
+}
+.rg-calm .rg-banner,
+.rg-calm .rg-judge {
+  animation: rg-fade-late var(--life) linear both;
+}
+.rg-calm .rg-float {
+  animation: rg-fade var(--life) linear both;
+}
+.rg-calm .rg-hop {
+  animation: none;
+}
+.rg-calm .rg-enter {
+  animation: rg-appear 150ms steps(2, end) both;
+}
+.rg-calm .rg-toast {
+  animation: rg-fade-late var(--life) linear both;
+}
+@keyframes rg-rise {
+  to { transform: translate(-50%, calc(-50% - var(--px) * 22)); }
+}
+@keyframes rg-fade {
+  60% { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes rg-fade-late {
+  75% { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes rg-drop {
+  from {
+    transform: translateY(calc(-50% - var(--px) * 6));
+    animation-timing-function: steps(3, end);
+  }
+  12%,
+  to { transform: translateY(-50%); }
+}
+@keyframes rg-judge {
+  from {
+    transform: translate(-50%, calc(-50% + var(--px) * 2));
+    animation-timing-function: steps(1, end);
+  }
+  20% { transform: translate(-50%, -50%); opacity: 1; }
+  65% { opacity: 1; }
+  to { transform: translate(-50%, -50%); opacity: 0; }
+}
+@keyframes rg-hop {
+  from { transform: translateY(calc(var(--px) * -2)); }
+  to { transform: none; }
+}
+@keyframes rg-enter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--px) * 4));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rg-enter-down {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--px) * -4));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rg-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* The orange wooden frame of a panel, and the brown inside of it. */
+.rg-panel {
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(var(--px) * 6) calc(var(--px) * 5) calc(var(--px) * 5) calc(var(--px) * 6);
+  border-image: var(--img-ui-panel) 6 5 5 6 fill / calc(var(--px) * 6) calc(var(--px) * 5) calc(var(--px) * 5) calc(var(--px) * 6) stretch;
+  image-rendering: pixelated;
+}
+.rg-inset {
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(var(--px) * 3);
+  border-image: var(--img-ui-panel-inset) 3 fill / calc(var(--px) * 3) stretch;
+  image-rendering: pixelated;
+}
+/* A dark well: the track of a slider, a meter, a card that is still locked. */
+.rg-well {
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(var(--px) * 3);
+  border-image: var(--img-ui-well) 3 fill / calc(var(--px) * 3) stretch;
+  image-rendering: pixelated;
+}
+/*
+ * The light speech box: coach lines and finds. The paper is a background color, not the art's center ("fill"): that
+ * center is stretched 10 to 15 times, and GPU-drawn browsers sample half a pixel of the frame's inner line into it,
+ * which shrinks the paper and leaves the text over the frame. The padding keeps the text off the frame too.
+ */
+.rg-dialog {
+  padding: var(--px) calc(var(--px) * 3);
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(var(--px) * 5);
+  border-image: var(--img-ui-dialog) 5 / calc(var(--px) * 5) stretch;
+  background: var(--rg-paper) padding-box;
+  image-rendering: pixelated;
+  color: var(--rg-paper-ink);
+}
+.rg-dialog .rg-accent {
+  color: var(--rg-hot);
+}
+.rg-dialog .rg-dim-text {
+  color: var(--rg-paper-dim);
+}
+
+.rg-btn {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--tx) * 4);
+  min-height: calc(var(--px) * 14);
+  padding: calc(var(--tx) * 2) calc(var(--px) * 3);
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(var(--px) * 3);
+  border-image: var(--img-ui-button) 3 fill / calc(var(--px) * 3) stretch;
+  image-rendering: pixelated;
+  color: var(--rg-text);
+  text-shadow: var(--rg-outline);
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.rg-btn:hover {
+  border-image-source: var(--img-ui-button-hover);
+}
+/* The pressed art is the same button one pixel lower. */
+.rg-btn:active {
+  border-image-source: var(--img-ui-button-pressed);
+}
+.rg-btn:active > * {
+  transform: translateY(var(--px));
+}
+.rg-btn:disabled,
+.rg-btn[aria-disabled="true"] {
+  border-image-source: var(--img-ui-button-disabled);
+  color: var(--rg-text-dim);
+  cursor: default;
+}
+.rg-btn:focus-visible,
+.rg-quiet:focus-visible,
+.rg-arrow:focus-visible,
+.rg-check:focus-visible,
+.rg-range:focus-visible {
+  outline: var(--px) solid var(--rg-paper);
+  outline-offset: var(--px);
+}
+.rg-btn-big {
+  min-height: calc(var(--px) * 20);
+  font-size: calc(var(--tx) * 16);
+  line-height: calc(var(--tx) * 20);
+}
+/* A quieter, dark button: the less important choices. */
+.rg-quiet {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--px) * 12);
+  padding: var(--tx) calc(var(--px) * 2);
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(var(--px) * 3);
+  border-image: var(--img-ui-well) 3 fill / calc(var(--px) * 3) stretch;
+  image-rendering: pixelated;
+  color: var(--rg-text);
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The square "?" in the corner of the title screen, as tall as the button next to it. */
+.resume-ui .rg-help {
+  width: calc(var(--px) * 14);
+  min-height: calc(var(--px) * 14);
+  padding: 0;
+  font-size: calc(var(--tx) * 12);
+  line-height: calc(var(--tx) * 12);
+  color: var(--rg-accent);
+}
+.rg-quiet:hover,
+.rg-quiet[aria-selected="true"] {
+  border-image-source: var(--img-ui-panel-inset);
+  color: var(--rg-accent);
+}
+/*
+ * Tailwind 4 gives buttons the default arrow, so everything here that can be clicked says so: the links drawn as
+ * buttons (rg-link), the touch zones and any plain button.
+ */
+.resume-ui button:not(:disabled, [aria-disabled="true"]),
+.resume-ui a[href] {
+  cursor: pointer;
+}
+/* `code` in the Career Log's inline markdown. */
+.rg-code {
+  padding: 0 0.25em;
+  background: var(--rg-dim);
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+}
+.rg-link {
+  color: var(--rg-accent);
+  text-decoration: underline;
+  text-underline-offset: calc(var(--tx) * 2);
+  text-decoration-thickness: var(--tx);
+}
+.rg-dialog .rg-link {
+  color: var(--rg-hot);
+}
+
+/* The arrows of the track picker. */
+.rg-arrow {
+  width: calc(var(--px) * 16);
+  height: calc(var(--px) * 16);
+  flex: none;
+  background: var(--img-ui-arrow-left) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+.rg-arrow:hover {
+  background-image: var(--img-ui-arrow-left-hover);
+}
+.rg-arrow-next {
+  background-image: var(--img-ui-arrow-right);
+}
+.rg-arrow-next:hover {
+  background-image: var(--img-ui-arrow-right-hover);
+}
+
+.rg-check {
+  appearance: none;
+  flex: none;
+  width: calc(var(--px) * 16);
+  height: calc(var(--px) * 16);
+  margin: calc(var(--px) * -1);
+  background: var(--img-ui-check-off) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+.rg-check:checked {
+  background-image: var(--img-ui-check-on);
+}
+
+/* A slider: a dark track filled in orange up to --fill (set by the component), and the pack's grabber. */
+.rg-range {
+  appearance: none;
+  height: calc(var(--px) * 11);
+  background: transparent;
+  cursor: pointer;
+}
+.rg-range::-webkit-slider-runnable-track {
+  height: calc(var(--px) * 5);
+  border: var(--px) solid var(--rg-ink);
+  border-radius: var(--px);
+  background: linear-gradient(to right, var(--rg-hot) var(--fill, 0%), var(--rg-dark) var(--fill, 0%));
+}
+.rg-range::-moz-range-track {
+  height: calc(var(--px) * 3);
+  border: var(--px) solid var(--rg-ink);
+  border-radius: var(--px);
+  background: var(--rg-dark);
+}
+.rg-range::-moz-range-progress {
+  height: calc(var(--px) * 3);
+  background: var(--rg-hot);
+}
+.rg-range::-webkit-slider-thumb {
+  appearance: none;
+  width: calc(var(--px) * 13);
+  height: calc(var(--px) * 11);
+  margin-top: calc(var(--px) * -4);
+  border: 0;
+  background: var(--img-ui-grabber) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.rg-range::-moz-range-thumb {
+  width: calc(var(--px) * 13);
+  height: calc(var(--px) * 11);
+  border: 0;
+  border-radius: 0;
+  background: var(--img-ui-grabber) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+/* A meter: the dark well, filled in orange with a lighter top edge. */
+.rg-meter {
+  display: block;
+  height: calc(var(--px) * 9);
+}
+.rg-meter > span {
+  display: block;
+  height: 100%;
+  background: var(--rg-hot);
+  box-shadow: inset 0 var(--px) 0 var(--rg-accent);
+}
+/* One step of a streak: dark, or lit when it was kept. */
+.rg-pip {
+  width: calc(var(--px) * 6);
+  height: calc(var(--px) * 6);
+  border: var(--px) solid var(--rg-ink);
+  background: var(--rg-dark);
+}
+.rg-pip[data-on="true"] {
+  background: var(--rg-hot);
+  box-shadow: inset 0 var(--px) 0 var(--rg-accent);
+}
+.rg-chip {
+  display: inline-block;
+  padding: 0 calc(var(--px) * 2);
+  border: var(--px) solid var(--rg-ink);
+  background: var(--rg-dark);
+  color: var(--rg-text-dim);
+}
+
+/* Keyboard keys and the coin, drawn from the pack's sprites at the text's scale. */
+.rg-key {
+  display: inline-block;
+  flex: none;
+  width: calc(var(--ix) * 13);
+  height: calc(var(--ix) * 13);
+  background: center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+.rg-key-left { background-image: var(--img-ui-key-left); }
+.rg-key-right { background-image: var(--img-ui-key-right); }
+.rg-key-down { background-image: var(--img-ui-key-down); }
+.rg-key-esc {
+  width: calc(var(--ix) * 18);
+  background-image: var(--img-ui-key-escape);
+}
+.rg-key-space {
+  width: calc(var(--ix) * 33);
+  background-image: var(--img-ui-key-space);
+}
+/* What only a keyboard can use (the key list, "Space works too"): gone where a finger is the main pointer, the same test
+ * that sends the game full screen on Play. Unlayered, so it wins over the Tailwind display utility next to it. */
+@media (pointer: coarse) {
+  .resume-ui .rg-keys-only {
+    display: none;
+  }
+}
+/* The sprites never shrink in a flex row: an empty box has no minimum width, so a long label squeezed the coin. */
+.rg-coin {
+  display: inline-block;
+  flex: none;
+  width: calc(var(--ix) * 10);
+  height: calc(var(--ix) * 10);
+  background: var(--img-items-coin) 0 0 / calc(var(--ix) * 40) calc(var(--ix) * 10) no-repeat;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+.rg-heart {
+  display: inline-block;
+  flex: none;
+  width: calc(var(--ix) * 16);
+  height: calc(var(--ix) * 16);
+  background: var(--img-ui-heart) 0 0 / calc(var(--ix) * 80) calc(var(--ix) * 16) no-repeat;
+  image-rendering: pixelated;
+}
+/* The three thumb zones: a faint flash under the thumb, red in a fight. */
+.rg-zone:active {
+  background: rgb(255 246 232 / 0.12);
+}
+.rg-zone-fight:active {
+  background: rgb(255 77 109 / 0.18);
+}

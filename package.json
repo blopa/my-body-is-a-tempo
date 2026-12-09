@@ -1,7 +1,8 @@
 {
   "name": "my-body-is-a-tempo",
   "version": "1.0.0",
-  "description": "",
+  "private": true,
+  "description": "A rhythm dungeon runner that doubles as my interactive resume.",
   "homepage": "https://github.com/blopa/my-body-is-a-tempo#readme",
   "bugs": {
     "url": "https://github.com/blopa/my-body-is-a-tempo/issues"
@@ -12,9 +13,48 @@
   },
   "license": "MIT",
   "author": "blopa",
-  "type": "commonjs",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "next dev",
+    "predev": "node scripts/fetch-portfolio.mjs && node scripts/build-assets.mjs",
+    "build": "next build",
+    "prebuild": "node scripts/fetch-portfolio.mjs && node scripts/build-assets.mjs",
+    "start": "serve out",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && playwright test",
+    "test:e2e:only": "playwright test",
+    "fetch-portfolio": "node scripts/fetch-portfolio.mjs",
+    "build-assets": "node scripts/build-assets.mjs",
+    "encode-music": "node scripts/encode-music.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "next": "16.4.6",
+    "phaser": "4.2.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-external-links": "^3.0.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.12",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "jiti": "^2.7.0",
+    "jsdom": "^30.1.3",
+    "serve": "^14.2.8",
+    "typescript": "^5",
+    "vitest": "^5.1.0"
   }
 }
