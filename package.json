@@ -1,0 +1,20 @@
+{
+  "name": "my-body-is-a-tempo",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/blopa/my-body-is-a-tempo#readme",
+  "bugs": {
+    "url": "https://github.com/blopa/my-body-is-a-tempo/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blopa/my-body-is-a-tempo.git"
+  },
+  "license": "MIT",
+  "author": "blopa",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
